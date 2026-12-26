@@ -23,6 +23,8 @@ assets/css/home.css      homepage only
 assets/css/samples.css   the sample pages
 assets/js/site.js        mobile menu and scroll reveal (pages work without it)
 assets/js/tracker.js     tracker filters and recalculation
+assets/js/home.js        homepage motion: sorting papers, folders, request, tool badges
+assets/js/clocks.js      current time in Bacolod and New York on the homepage
 assets/js/calculator.js  calculator: original logic plus an accessibility layer
 assets/js/workspace.js   workspace checkboxes
 assets/js/board.js       outreach and inbox filters, template copy buttons
@@ -96,3 +98,9 @@ Every client name, matter, balance, and activity in the samples is fictional.
 - Spreadsheet: follow-up rows for Clients 021–030, which don't exist in the 20-client tracker, were removed. Formula results are cached, so previews show numbers.
 - Resume: the headline now reads "Executive & Operations Assistant | Legal Administration" and the file metadata names the author. The name and every job title are unchanged.
 - Accessibility: keyboard support, visible focus, reduced motion, no-JS fallbacks, and WCAG 2.2 AA checks.
+
+## Homepage motion and search engines
+
+- The homepage opens as "Monday without Jay" and sorts itself on scroll. All of it lives in `assets/js/home.js` and the `.motion` rules in `home.css`. Visitors who ask their device for less motion get the same page standing still.
+- Every page has `<meta name="robots" content="noindex">`, so search engines are asked not to list the site. Delete that line from each page to be found on Google.
+- "I redesign websites too" compares A.M. Photo's homepage with a redesign concept (`web-amphoto-*.webp`, slider in `site.js`). Children's faces are covered in the picture; keep it that way.

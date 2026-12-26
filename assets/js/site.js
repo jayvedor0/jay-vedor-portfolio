@@ -46,3 +46,28 @@
     io.observe(el);
   });
 })();
+
+/* Before and after slider: works with mouse, touch and arrow keys */
+(function () {
+  var box = document.querySelector('[data-compare]');
+  if (!box) return;
+  var range = box.querySelector('input'), touched = false;
+  function set(v) { box.style.setProperty('--x', v + '%'); range.setAttribute('aria-valuetext', Math.round(v) + '% old, ' + Math.round(100 - v) + '% new'); }
+  range.addEventListener('input', function () { touched = true; set(+range.value); });
+  range.addEventListener('pointerdown', function () { touched = true; });
+  // One sweep the first time it is seen: the old page gives way to the new one
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  range.value = 92; set(92);
+  var io = new IntersectionObserver(function (es) {
+    if (!es[0].isIntersecting) return;
+    io.disconnect();
+    var t0 = performance.now() + 500;
+    requestAnimationFrame(function step(now) {
+      if (touched) return;
+      var k = Math.min(1, Math.max(0, (now - t0) / 1600)), e = 1 - Math.pow(1 - k, 4), v = 92 - 62 * e;
+      range.value = v; set(v);
+      if (k < 1) requestAnimationFrame(step);
+    });
+  }, { threshold: 0.55 });
+  io.observe(box);
+})();
