@@ -77,7 +77,7 @@ Every client name, matter, balance, and activity in the samples is fictional.
 ## v9.2 changes
 
 - Two new working samples, linked from the homepage under More working samples: Outreach & Follow-Up Pipeline (with a CSV download) and Executive Calendar & Inbox.
-- Law firm role end date corrected to Sep 2026 on the site and in both resume files.
+- Law firm role end date set to Dec 2026 on the site and in both resume files.
 - Comcast Xfinity and Bell Canada roles now mention booking technician visits when an issue couldn't be resolved remotely, on the site and in both resume files.
 - Resume: font set to Arial and italics removed from job titles, so the PDF and Word files match the plain black, non-italic style. The wording is unchanged.
 
