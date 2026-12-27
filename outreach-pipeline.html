@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="assets/css/site.css">
 <link rel="stylesheet" href="assets/css/samples.css">
 <link rel="stylesheet" href="assets/css/boards.css">
+<link rel="stylesheet" href="assets/css/deck.css">
 <script>document.documentElement.className = 'js';</script>
 <script src="assets/js/site.js" defer></script>
 <script src="assets/js/stage.js" defer></script>
@@ -34,7 +35,7 @@
         <div class="stage-intro">
           <p class="tag">Portfolio sample with fictional data</p>
           <h1 id="page-title">From first call to booked consultation</h1>
-          <p class="stage-lead">Webinar no-shows, cold calls and email leads, each with a next step. Log a touch, or drop someone in Booked.</p>
+          <p class="stage-lead">Webinar no-shows, cold calls and email leads, one card at a time. Swipe right to book a consultation, or left to follow up later.</p>
           <div class="stage-actions">
             <button type="button" class="btn btn-primary js-only" data-watch>Watch me work the list</button>
             <button type="button" class="btn btn-secondary js-only" data-reset>Start over</button>
@@ -43,8 +44,22 @@
         </div>
         <dl class="live"><div><dt>Due today</dt><dd data-stat="due">6</dd></div><div><dt>Consultations booked</dt><dd data-stat="booked">3</dd></div><div><dt>Active leads</dt><dd data-stat="active">14</dd></div><div><dt>Touches logged</dt><dd data-stat="touches">30</dd></div></dl>
       </div>
-      <p class="stage-hint js-only"><span class="for-mouse">Drag a card, or click it to open it.</span><span class="for-touch">Press and hold a card to pick it up, or tap to open it.</span></p>
-      <div class="js-only" data-kanban></div>
+      <div class="desk js-only">
+        <div class="desk-left">
+          <div class="deck" data-deck role="group" tabindex="0" aria-label="Leads to call. Right arrow books, left arrow is for later, Enter logs a call."></div>
+          <div class="deck-keys">
+            <button type="button" class="deck-key deck-key--later" data-do="later"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg>Later</button>
+            <button type="button" class="deck-key deck-key--log" data-do="log"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h3l2 5-2.500 2a12 12 0 0 0 5.500 5.500L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/></svg>Log a call</button>
+            <button type="button" class="deck-key deck-key--book" data-do="book">Book<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></button>
+          </div>
+          <button type="button" class="deck-undo" data-do="undo" disabled>Undo last move</button>
+        </div>
+        <div class="desk-right">
+          <h2 class="desk-title">Next week&rsquo;s consultations</h2>
+          <div class="slots" data-slots></div>
+          <div class="trays"><section><h3>Follow up later</h3><ul data-tray="later"></ul></section><section><h3>Closed, no reply</h3><ul data-tray="closed"></ul></section></div>
+        </div>
+      </div>
       <div class="table-wrap fallback" style="background:#fff;border-radius:18px">
               <table class="accounts" data-leads aria-label="Leads">
                 <thead><tr><th scope="col">Lead</th><th scope="col">Status</th><th scope="col" class="num">Attempts</th><th scope="col">Last touch</th><th scope="col">Next step</th></tr></thead>
@@ -167,7 +182,7 @@
     </div>
   </section>
   <div class="container under">
-    <ol class="sample-explain"><li><h2>Log every touch</h2><p>Source, status, attempts, and last touch sit on one card, so anyone can pick up a lead mid-conversation.</p></li><li><h2>Work the due list first</h2><p>Leads with a follow-up due today sit in their own column: the calls that make or lose a booking.</p></li><li><h2>Close the loop</h2><p>Booked leads get a confirmation and reminder; leads with no response are closed instead of chased forever.</p></li></ol>
+    <ol class="sample-explain"><li><h2>Log every touch</h2><p>Source, status, attempts, and last touch sit on one card, so anyone can pick up a lead mid-conversation.</p></li><li><h2>Work the due list first</h2><p>Leads with a follow-up due today sit on top of the stack: the calls that make or lose a booking.</p></li><li><h2>Close the loop</h2><p>Booked leads get a confirmation and reminder; leads with no response are closed instead of chased forever.</p></li></ol>
     <div class="formula-box">
             <h3>Follow-up cadence</h3>
             <p>Day 0: call; if no answer, send an email. Day 2: second call and a text. Day 5: final call and a closing email.</p><p>No reply after the fourth attempt closes the lead, so the queue only holds people worth calling.</p>

@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="assets/css/site.css">
 <link rel="stylesheet" href="assets/css/samples.css">
 <link rel="stylesheet" href="assets/css/boards.css">
+<link rel="stylesheet" href="assets/css/bench.css">
 <script>document.documentElement.className = 'js';</script>
 <script src="assets/js/site.js" defer></script>
 <script src="assets/js/stage.js" defer></script>
@@ -33,18 +34,19 @@
       <div class="stage-top">
         <div class="stage-intro">
           <p class="tag">Portfolio sample with fictional data</p>
-          <h1 id="page-title">Every client&rsquo;s trust balance, on one board</h1>
-          <p class="stage-lead">See who is running low, then drop an account in Replenished to record the deposit. Built around the trust and billing workflow from my law-firm role.</p>
+          <h1 id="page-title">Low balance to paid, one request at a time</h1>
+          <p class="stage-lead">Invoice, follow up, call on the third attempt. If it is still unpaid, the attorney decides: billing hold or a deadline. Built around the trust and billing workflow from my law&#8209;firm role.</p>
           <div class="stage-actions">
-            <button type="button" class="btn btn-primary js-only" data-watch>Watch me clear the list</button>
+            <button type="button" class="btn btn-primary js-only" data-watch>Watch me work the list</button>
             <button type="button" class="btn btn-secondary js-only" data-reset>Start over</button>
             <a class="btn btn-secondary" href="Jay_Vedor_Client_Billing_Operations_Tracker.xlsx" download>Excel version</a>
           </div>
         </div>
-        <dl class="live live--big"><div><dt>Trust to replenish</dt><dd data-stat="needed">$43,142</dd></div><div><dt>Accounts that need action</dt><dd data-stat="action">6</dd></div><div><dt>Recorded today</dt><dd data-stat="recorded">$0</dd></div></dl>
+        <dl class="live live--big"><div><dt>Trust to replenish</dt><dd data-stat="needed">$43,142</dd></div><div><dt>Accounts that need action</dt><dd data-stat="action">6</dd></div><div><dt>Paid today</dt><dd data-stat="recorded">$0</dd></div></dl>
       </div>
-      <p class="stage-hint js-only"><span class="for-mouse">Drag a card, or click it to open it.</span><span class="for-touch">Press and hold a card to pick it up, or tap to open it.</span></p>
-      <div class="js-only" data-kanban></div>
+      <div class="stage-hint js-only"><p>Pick an account, then stamp the invoice. <span class="for-mouse">Click a stamp or drag it onto the paper.</span><span class="for-touch">Tap a stamp to use it.</span></p>
+        <ul class="bench-key"><li><i style="--c:var(--accent)"></i>Needs action</li><li><i style="--c:#ffbe46"></i>On watch</li><li><i style="--c:#5cd39a"></i>Good</li></ul></div>
+      <div class="bench js-only" data-bench></div>
       <div class="table-wrap fallback" style="background:#fff;border-radius:18px">
               <table class="accounts" data-accounts aria-label="Accounts">
                 <thead><tr><th scope="col">Client</th><th scope="col" class="num">Trust balance</th><th scope="col" class="num">Required trust</th><th scope="col" class="num">Open billing</th><th scope="col" class="num">Amount needed</th><th scope="col">Status</th><th scope="col">Next action</th></tr></thead>
@@ -238,8 +240,12 @@
     <ol class="sample-explain">
       <li><h2>See the signal</h2><p>Balances, unbilled work, outstanding amounts, and status sit together instead of across separate notes and inboxes.</p></li>
       <li><h2>Calculate the gap</h2><p>Each account&rsquo;s amount needed is calculated against its required trust target, including open billing.</p></li>
-      <li><h2>Turn it into action</h2><p>Status and next-action fields turn the sheet into a follow-up queue rather than a passive record.</p></li>
+      <li><h2>Turn it into action</h2><p>Every request moves through the same steps, so I always know who has been invoiced, who needs a call, and who is waiting on a decision.</p></li>
     </ol>
+    <div class="formula-box">
+            <h3>How I follow up</h3>
+            <p>First attempt: send the invoice. Second attempt: a follow-up. Third attempt: a call.</p><p>If it is still unpaid, the attorney decides between a billing hold and a set deadline, and I confirm it to the client in writing.</p>
+          </div>
     <div class="formula-box">
             <h3>How each amount is calculated</h3>
             <p><code>Amount needed = MAX(Required trust &minus; Trust balance + Outstanding + WIP, 0)</code></p>

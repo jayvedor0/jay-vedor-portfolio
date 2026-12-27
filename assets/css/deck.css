@@ -1,0 +1,80 @@
+/* Outreach: a stack of lead cards beside next week. Behaviour is in pipeline.js. */
+.desk { display: grid; grid-template-columns: minmax(20rem, 1fr) minmax(0, 1.25fr); gap: var(--s-6) clamp(2rem, 5vw, 6rem); align-items: start; margin-top: var(--s-7); }
+.desk-left { display: grid; justify-items: center; gap: var(--s-5); }
+.deck { position: relative; width: min(100%, 23rem); height: 31rem; border-radius: 26px; }
+.deck:focus-visible { outline: 3px solid var(--focus); outline-offset: 14px; }
+.lead {
+  position: absolute; inset: 0; display: grid; grid-template-rows: 12rem 1fr; border-radius: 26px; background: #fff; color: var(--ink); overflow: hidden;
+  box-shadow: 0 30px 50px -24px rgb(29 15 24 / 0.55), 0 0 0 1px rgb(29 15 24 / 0.08);
+  cursor: grab; user-select: none; -webkit-user-select: none; touch-action: pan-y; transition: transform var(--t-med) var(--ease);
+}
+.lead[data-pos="1"] { transform: translateY(14px) rotate(3.5deg) scale(0.97); }
+.lead[data-pos="2"] { transform: translateY(24px) rotate(-4deg) scale(0.94); }
+.lead:not([data-pos="0"]):not(.is-flying) { box-shadow: 0 0 0 1px rgb(29 15 24 / 0.12); pointer-events: none; }
+.lead.is-held { cursor: grabbing; transition: none; }
+.lead.is-flying { position: fixed; inset: auto; z-index: 200; margin: 0; pointer-events: none; transition: none; }
+.lead-art { position: relative; display: grid; place-items: center; }
+.lead-art svg { width: 13rem; height: auto; }
+.lead-flag { position: absolute; left: 1rem; top: 1rem; padding: 0.1rem 0.6rem; border-radius: 99px; background: var(--ink); color: #fff; font-size: 0.875rem; font-weight: 650; }
+.lead-body { display: grid; align-content: start; gap: var(--s-2); padding: 1.25rem 1.5rem 1.4rem; }
+.lead h2 { font-size: 2.25rem; font-weight: 800; line-height: 1; letter-spacing: -0.04em; }
+.lead-source { font-size: var(--fs-sm); font-weight: 650; }
+.lead-story { color: var(--ink-2); font-size: 1rem; line-height: 1.4; }
+.lead-next { display: grid; padding-top: var(--s-2); border-top: 1px solid var(--line); font-size: 1rem; line-height: 1.4; }
+.lead-next b { font-size: var(--fs-sm); }
+.lead-dots { position: absolute; left: 1.5rem; bottom: 1.4rem; display: flex; gap: 7px; }
+.lead-dots i { width: 0.9rem; height: 0.9rem; border: 2px solid var(--ink); border-radius: 50%; }
+.lead-dots i.on { background: var(--ink); }
+.stamp { position: absolute; top: 5rem; padding: 0.1rem 0.9rem; border: 5px solid; border-radius: 12px; background: #fff; font-size: 2.25rem; font-weight: 850; letter-spacing: -0.03em; opacity: 0; }
+.stamp--book { left: 1.25rem; color: var(--ok); transform: rotate(-14deg); }
+.stamp--later { right: 1.25rem; color: var(--ink); transform: rotate(12deg); }
+
+.deck-end { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: var(--s-3); padding: var(--s-6); border: 3px dashed rgb(29 15 24 / 0.45); border-radius: 26px; text-align: center; }
+.deck-end h2 { font-size: 2.25rem; font-weight: 800; letter-spacing: -0.04em; }
+
+.deck-keys { display: flex; gap: var(--s-3); margin-top: var(--s-4); }
+.deck-key { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 3.25rem; padding: 0.6rem 1.15rem; border: 2px solid var(--ink); border-radius: 99px; background: transparent; color: var(--ink); font: inherit; font-size: 1.0625rem; font-weight: 700; white-space: nowrap; cursor: pointer; transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
+.deck-key svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.deck-key--log { background: #fff; }
+.deck-key--book, .deck-key:hover:not(:disabled) { background: var(--ink); color: #fff; }
+.deck-key--book:hover:not(:disabled) { background: var(--ok); border-color: var(--ok); }
+.deck-key:disabled { opacity: 0.4; cursor: default; }
+.deck-undo { min-height: 2.75rem; margin-top: calc(-1 * var(--s-3)); padding: 0 0.75rem; border: 0; background: none; color: var(--ink); font: inherit; font-size: var(--fs-sm); font-weight: 650; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+.deck-undo:disabled { visibility: hidden; }
+
+.desk-right { display: grid; gap: var(--s-4); min-width: 0; }
+.desk-title { font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.375rem); font-weight: 800; letter-spacing: -0.035em; }
+.slots { display: grid; grid-template-columns: 3.5rem repeat(5, minmax(0, 1fr)); gap: 6px; align-items: center; }
+.slots b { font-size: var(--fs-sm); font-weight: 650; text-align: center; }
+.slots .slot-time { text-align: left; white-space: nowrap; }
+.slot { display: grid; height: clamp(3rem, 2rem + 2.6vw, 4.75rem); border-radius: 12px; background: var(--well); }
+.slot-chip { display: grid; place-content: center; grid-auto-flow: column; gap: 0.3em; border-radius: 12px; background: var(--ink); color: #fff; font-size: 1rem; font-weight: 700; }
+.slot-chip i { font-style: normal; }
+.trays { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-5); margin-top: var(--s-3); }
+.trays h3 { padding-top: var(--s-2); border-top: 2px solid var(--ink); font-size: 1.0625rem; font-weight: 750; }
+.trays ul { display: grid; gap: 2px; margin: var(--s-2) 0 0; padding: 0; min-height: 9.5rem; align-content: start; list-style: none; }
+.trays li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--s-3); font-size: 1rem; font-weight: 600; }
+.trays li span { font-weight: 450; }
+.trays .is-none { font-weight: 450; }
+
+@media (max-width: 63.99rem) {
+  .desk { grid-template-columns: minmax(0, 1fr); margin-top: var(--s-6); }
+}
+@media (max-width: 47.99rem) {
+  .deck { height: 26.5rem; }
+  .lead { grid-template-rows: 9rem 1fr; }
+  .lead-art svg { width: 9.5rem; }
+  .lead-body { padding: 1rem 1.25rem; }
+  .lead h2 { font-size: 2rem; }
+  .lead-dots { left: 1.25rem; bottom: 1.25rem; }
+  .stamp { top: 3.5rem; }
+  .deck-keys { gap: var(--s-2); }
+  .deck-key { padding-inline: 0.9rem; font-size: 1rem; }
+  .slot-chip i { display: none; }
+  .slots { gap: 4px; }
+  .trays ul { min-height: 0; }
+  /* Messages stay clear of the buttons under the stack */
+  .toast { top: 5rem; bottom: auto; width: max-content; transform: translate(-50%, -20px); }
+  .is-running .toast { bottom: auto; }
+}
+@media (max-width: 22.99rem) { .deck-key svg { display: none; } }

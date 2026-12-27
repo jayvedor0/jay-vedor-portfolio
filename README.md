@@ -9,10 +9,10 @@ Plain HTML, CSS, and JavaScript. There is no framework, no build step, and no re
 | File | What it is |
 |---|---|
 | `index.html` | The portfolio |
-| `client-billing-tracker.html` | Tracker as a board of draggable accounts. Every amount is recalculated from the row data with the spreadsheet's own formula |
+| `client-billing-tracker.html` | Replenishment requests worked with rubber stamps: invoice, follow-up, call, then billing hold or deadline. The starting step comes from each row's next action. Every amount is recalculated from the row data with the spreadsheet's own formula |
 | `trust-replenishment-calculator.html` | Working calculator. Calculation logic is unchanged from v8 |
 | `executive-operations.html` | A Monday as a board of draggable cards, with steps to tick off |
-| `outreach-pipeline.html` | Outreach queue as a board of draggable leads; data also in `Jay_Vedor_Outreach_Pipeline.csv` |
+| `outreach-pipeline.html` | Outreach queue as a stack of swipe cards that fill a week of consultations; data also in `Jay_Vedor_Outreach_Pipeline.csv` |
 | `executive-calendar.html` | A week in ET and Philippine time with three conflicts to drag apart, then an inbox board and reply templates with copy buttons |
 
 ## Structure
@@ -21,15 +21,17 @@ Plain HTML, CSS, and JavaScript. There is no framework, no build step, and no re
 assets/css/site.css      design tokens and shared components (every page)
 assets/css/home.css      homepage only
 assets/css/samples.css   the sample pages
-assets/css/boards.css    the four drag-and-drop pages
+assets/css/boards.css    shared by the four interactive pages, plus the board and calendar
+assets/css/bench.css     tracker invoices and stamps
+assets/css/deck.css      outreach swipe cards
 assets/js/site.js        mobile menu and scroll reveal (pages work without it)
 assets/js/stage.js       shared board engine: drag, keyboard, dialogs, the "Watch me" demo
-assets/js/tracker.js     tracker board and recalculation
+assets/js/tracker.js     tracker invoices, stamps and recalculation
 assets/js/home.js        homepage motion: sorting papers, folders, request, tool badges
 assets/js/clocks.js      current time in Bacolod and New York on the homepage
 assets/js/calculator.js  calculator: original logic plus an accessibility layer
 assets/js/workspace.js   workspace board
-assets/js/pipeline.js    outreach board
+assets/js/pipeline.js    outreach swipe cards and week
 assets/js/calendar.js    calendar, inbox board, template copy buttons
 assets/fonts/            Schibsted Grotesk, self-hosted (OFL.txt)
 assets/img/              portrait cut-out (WebP), sample screenshots, favicon, social image
