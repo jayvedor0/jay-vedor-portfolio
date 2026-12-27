@@ -12,9 +12,11 @@
 <link rel="preload" href="assets/fonts/schibsted-grotesk-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
 <link rel="stylesheet" href="assets/css/samples.css">
+<link rel="stylesheet" href="assets/css/boards.css">
 <script>document.documentElement.className = 'js';</script>
 <script src="assets/js/site.js" defer></script>
-<script src="assets/js/board.js" defer></script>
+<script src="assets/js/stage.js" defer></script>
+<script src="assets/js/calendar.js" defer></script>
 </head>
 <body class="sample">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -26,38 +28,25 @@
 </header>
 
 <main id="main">
-  <div class="container">
-    <section class="sample-intro" aria-labelledby="page-title">
-      <p class="tag">Portfolio sample with fictional data</p>
-      <h1 id="page-title">Executive Calendar &amp; Inbox</h1>
-      <p class="sample-lead">A week of calendar and inbox management for a fictional executive, based on the inbox and calendar work I did for a law firm owner. Times are shown in U.S. Eastern and Philippine time.</p>
-    </section>
-
-    <section aria-labelledby="overview-title">
-      <h2 id="overview-title" class="sr-only">Overview</h2>
-      <dl class="kpis">
-        <div class="kpi"><dt>Meetings this week</dt><dd>18</dd></div>
-        <div class="kpi"><dt>Conflicts resolved</dt><dd>3</dd></div>
-        <div class="kpi"><dt>Emails triaged</dt><dd>12</dd></div>
-        <div class="kpi kpi--alert"><dt>Need a reply today</dt><dd>3</dd></div>
-      </dl>
-    </section>
-
-    <section class="cal-section" aria-labelledby="cal-title">
-      <div class="dash-toolbar">
-        <h2 id="cal-title">This week&rsquo;s calendar</h2>
-        <ul class="cal-legend" aria-label="Legend">
-          <li><span class="sw sw--external"></span>External</li>
-          <li><span class="sw sw--internal"></span>Internal</li>
-          <li><span class="sw sw--focus"></span>Focus block</li>
-        </ul>
+  <section class="stage" style="--stage:var(--accent)" aria-labelledby="page-title">
+    <div class="wide">
+      <div class="stage-top">
+        <div class="stage-intro">
+          <p class="tag">Portfolio sample with fictional data</p>
+          <h1 id="page-title">Three conflicts. Can you fix the week?</h1>
+          <p class="stage-lead">A vendor demo on top of a client, a call inside a focus block, a candidate who can&rsquo;t make it. Drag the meetings until it works, or watch me do it.</p>
+          <div class="stage-actions">
+            <button type="button" class="btn btn-primary js-only" data-watch>Watch me fix it</button>
+            <button type="button" class="btn btn-secondary js-only" data-reset>Start over</button>
+          </div>
+        </div>
+        <dl class="live live--big"><div><dt>Conflicts left</dt><dd data-stat="conflicts">3</dd></div><div><dt>Meetings this week</dt><dd data-stat="meetings">18</dd></div><div><dt>Focus blocks protected</dt><dd>3</dd></div></dl>
       </div>
-      <p id="cal-desc" class="sr-only">Week calendar in Eastern Time. Mon: Focus block 9 AM to 10 AM; Team stand-up 11 AM to 11:30 AM; Client consultation 1 PM to 2 PM; Vendor call 3 PM to 3:30 PM. Tue: Board prep 10 AM to 11 AM; Team stand-up 11 AM to 11:30 AM; Client consultation 2 PM to 3 PM; 1:1 with ops 4 PM to 4:30 PM. Wed: Focus block 9 AM to 10 AM; Partner call 10 AM to 10:45 AM; Team stand-up 11 AM to 11:30 AM; Lunch with partner 12 PM to 1 PM; Hiring interview 3 PM to 4 PM. Thu: Vendor demo 10 AM to 10:45 AM; Team stand-up 11 AM to 11:30 AM; Strategy session 1 PM to 2:30 PM. Fri: Focus block 9 AM to 10 AM; Team stand-up 11 AM to 11:30 AM; Interview 11:30 AM to 12:15 PM; Weekly review 2 PM to 2:30 PM; End-of-week handoff 4 PM to 4:30 PM.</p>
-      <div class="cal-grid">
-        <div class="panel">
-          <div class="panel-head"><p class="panel-note">Eastern Time (daylight time). Philippine time is 12 hours ahead.</p><p class="panel-note">Demo data only</p><p class="panel-note cal-hint">Swipe sideways to see the full week.</p></div>
-          <div class="table-wrap cal-wrap">
-            <div class="cal" style="--rows:40" role="img" aria-labelledby="cal-title" aria-describedby="cal-desc">
+      <div class="stage-hint js-only"><span class="for-mouse">Drag a meeting to a free time, or click it to see open slots.</span><span class="for-touch">Press and hold a meeting to move it, or tap to see open slots.</span><ul class="legend"><li><i style="background:var(--sky)"></i>External</li><li><i style="background:var(--mint)"></i>Internal</li><li><i style="background:#e4dbe1"></i>Focus block</li><li><i style="background:var(--accent)"></i>Conflict</li></ul></div>
+      <div class="week js-only" data-week></div>
+      <p id="cal-desc" class="sr-only fallback">Week calendar in Eastern Time. Mon: Focus block 9 AM to 10 AM; Team stand-up 11 AM to 11:30 AM; Client consultation 1 PM to 2 PM; Vendor call 3 PM to 3:30 PM. Tue: Board prep 10 AM to 11 AM; Team stand-up 11 AM to 11:30 AM; Client consultation 2 PM to 3 PM; 1:1 with ops 4 PM to 4:30 PM. Wed: Focus block 9 AM to 10 AM; Partner call 10 AM to 10:45 AM; Team stand-up 11 AM to 11:30 AM; Lunch with partner 12 PM to 1 PM; Hiring interview 3 PM to 4 PM. Thu: Vendor demo 10 AM to 10:45 AM; Team stand-up 11 AM to 11:30 AM; Strategy session 1 PM to 2:30 PM. Fri: Focus block 9 AM to 10 AM; Team stand-up 11 AM to 11:30 AM; Interview 11:30 AM to 12:15 PM; Weekly review 2 PM to 2:30 PM; End-of-week handoff 4 PM to 4:30 PM.</p>
+      <div class="table-wrap cal-wrap fallback" style="background:#fff;border-radius:18px">
+            <div class="cal" style="--rows:40" role="img" aria-label="This week" aria-describedby="cal-desc">
 <div class="cal-corner"><span>ET</span><span>PHT</span></div>
 <div class="cal-day" style="grid-column:2">Mon</div>
 <div class="cal-day" style="grid-column:3">Tue</div>
@@ -107,34 +96,15 @@
 <div class="cal-ev cal-ev--internal" style="grid-column:6;grid-row:34 / 36"><strong>End-of-week handoff</strong><span>4 PM&ndash;4:30 PM ET</span></div>
 </div>
           </div>
-        </div>
-        <aside class="dash-aside cal-aside">
-          <div class="panel">
-            <div class="panel-head"><h2>How I handled it</h2></div>
-            <ol class="cal-fixes">
-<li><span class="cal-mark" aria-hidden="true">1</span><div><h3>Double-booking on Tuesday</h3><p>A vendor demo landed on top of a client consultation at 2:00 PM ET. The client meeting stayed; I moved the demo to Thursday 10:00 AM and confirmed the new time with the vendor.</p></div></li>
-<li><span class="cal-mark" aria-hidden="true">2</span><div><h3>Request into a focus block</h3><p>A partner asked for Wednesday at 9:00 AM ET, inside the protected focus block. I offered 10:00 AM or 3:00 PM instead; they took 10:00 AM.</p></div></li>
-<li><span class="cal-mark" aria-hidden="true">3</span><div><h3>Candidate asked to reschedule</h3><p>A candidate couldn&rsquo;t make Thursday. I moved the interview to Friday at 11:30 AM ET, after stand-up, and sent an updated invite to the candidate and the hiring team.</p></div></li>
-            </ol>
-          </div>
-          <div class="formula-box">
-            <h3>Calendar rules</h3>
-            <p>Focus blocks (Mon, Wed, Fri, 9&ndash;10 AM ET) stay protected. External meetings go between 10 AM and 5 PM ET.</p>
-            <p>Every change gets an updated invite and a short confirmation to everyone involved.</p>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <section class="inbox-section" aria-labelledby="inbox-title">
-      <div class="dash-toolbar">
-        <h2 id="inbox-title">Inbox triage</h2>
-        <div class="toggle-group" role="group" aria-label="Show emails by label"><button type="button" class="toggle" data-filter="urgent" data-label="to reply to today" aria-pressed="false">Reply today <span class="count">3</span></button><button type="button" class="toggle" data-filter="delegate" data-label="delegated" aria-pressed="false">Delegated <span class="count">3</span></button><button type="button" class="toggle" data-filter="waiting" data-label="waiting on a reply" aria-pressed="false">Waiting <span class="count">2</span></button><button type="button" class="toggle" data-filter="filed" data-label="filed" aria-pressed="false">Filed <span class="count">4</span></button><button type="button" class="toggle" data-filter="all" aria-pressed="true">All <span class="count">12</span></button></div>
-      </div>
-      <div class="panel">
-        <div class="panel-head"><p class="panel-note" id="table-status" role="status">Showing all 12 emails</p><p class="panel-note">Demo data only</p></div>
-        <div class="table-wrap">
-          <table class="accounts" data-board data-noun="emails" data-default="urgent" aria-labelledby="inbox-title">
+      <ol class="fixes"><li data-fix="demo"><h3>Double-booking on Tuesday</h3><p>A vendor demo landed on top of a client consultation at 2:00 PM ET. The client meeting stayed; I moved the demo to Thursday 10:00 AM and confirmed the new time with the vendor.</p></li><li data-fix="partner"><h3>Request into a focus block</h3><p>A partner asked for Wednesday at 9:00 AM ET, inside the protected focus block. I offered 10:00 AM or 3:00 PM instead; they took 10:00 AM.</p></li><li data-fix="interview"><h3>Candidate asked to reschedule</h3><p>A candidate couldn&rsquo;t make Thursday. I moved the interview to Friday at 11:30 AM ET, after stand-up, and sent an updated invite to the candidate and the hiring team.</p></li></ol>
+    </div>
+  </section>
+  <section class="stage" style="--stage:var(--sky)" aria-labelledby="inbox-title">
+    <div class="wide">
+      <h2 class="stage-h2" id="inbox-title">Then the inbox</h2>
+      <p class="stage-hint js-only" style="margin-top:.75rem"><span>Every email gets a home. File what is finished, pass on what is not yours.</span></p>
+      <div class="js-only" data-kanban></div>
+      <div class="table-wrap fallback" style="background:#fff;border-radius:18px"><table class="accounts" data-mail aria-label="Emails">
             <thead><tr><th scope="col">Email</th><th scope="col">Label</th><th scope="col">Received</th><th scope="col">Action taken</th></tr></thead>
             <tbody>
 <tr data-group="urgent">
@@ -210,11 +180,10 @@
 <td class="wide" data-label="Action taken">Filed; link added to the shared drive notes</td>
 </tr>
             </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
+          </table></div>
+    </div>
+  </section>
+  <div class="container under">
     <section class="tpl-section" aria-labelledby="tpl-title">
       <h2 id="tpl-title">Reply templates</h2>
       <ul class="tpl-list">
@@ -223,9 +192,12 @@
 <li class="tpl"><div class="tpl-head"><h3>Follow up on a pending reply</h3><button type="button" class="btn btn-small btn-secondary" data-copy="tpl-2">Copy</button></div><p id="tpl-2">Hi [Name], just following up on [topic] from [day]. Is there anything you need from us to move this forward? Happy to help.</p></li>
       </ul>
     </section>
-
     <ol class="sample-explain"><li><h2>Protect the executive&rsquo;s time</h2><p>Focus blocks and meeting hours are rules, not suggestions, so requests get alternatives instead of a yes by default.</p></li><li><h2>Every email has a home</h2><p>Each message is labeled reply today, delegated, waiting, or filed, so the inbox shows only what still needs a decision.</p></li><li><h2>Work across time zones</h2><p>Eastern and Philippine time sit side by side, so U.S. hours are covered without guesswork.</p></li></ol>
-
+    <div class="formula-box">
+            <h3>Calendar rules</h3>
+            <p>Focus blocks (Mon, Wed, Fri, 9&ndash;10 AM ET) stay protected. External meetings go between 10 AM and 5 PM ET.</p>
+            <p>Every change gets an updated invite and a short confirmation to everyone involved.</p>
+          </div>
     <p class="sample-back"><a class="text-link" href="index.html#work">Back to Jay&rsquo;s work</a></p>
   </div>
 </main>

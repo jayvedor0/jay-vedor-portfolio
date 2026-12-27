@@ -9,11 +9,11 @@ Plain HTML, CSS, and JavaScript. There is no framework, no build step, and no re
 | File | What it is |
 |---|---|
 | `index.html` | The portfolio |
-| `client-billing-tracker.html` | Working tracker. Filters accounts by status and recalculates every amount from the row data with the spreadsheet's own formula |
+| `client-billing-tracker.html` | Tracker as a board of draggable accounts. Every amount is recalculated from the row data with the spreadsheet's own formula |
 | `trust-replenishment-calculator.html` | Working calculator. Calculation logic is unchanged from v8 |
-| `executive-operations.html` | Working daily workspace. Priorities can be ticked off |
-| `outreach-pipeline.html` | Working outreach and follow-up queue. Filters leads by status; data also in `Jay_Vedor_Outreach_Pipeline.csv` |
-| `executive-calendar.html` | Working calendar and inbox sample: a week view in ET and Philippine time, resolved conflicts, an inbox filtered by label, and reply templates with copy buttons |
+| `executive-operations.html` | A Monday as a board of draggable cards, with steps to tick off |
+| `outreach-pipeline.html` | Outreach queue as a board of draggable leads; data also in `Jay_Vedor_Outreach_Pipeline.csv` |
+| `executive-calendar.html` | A week in ET and Philippine time with three conflicts to drag apart, then an inbox board and reply templates with copy buttons |
 
 ## Structure
 
@@ -21,13 +21,16 @@ Plain HTML, CSS, and JavaScript. There is no framework, no build step, and no re
 assets/css/site.css      design tokens and shared components (every page)
 assets/css/home.css      homepage only
 assets/css/samples.css   the sample pages
+assets/css/boards.css    the four drag-and-drop pages
 assets/js/site.js        mobile menu and scroll reveal (pages work without it)
-assets/js/tracker.js     tracker filters and recalculation
+assets/js/stage.js       shared board engine: drag, keyboard, dialogs, the "Watch me" demo
+assets/js/tracker.js     tracker board and recalculation
 assets/js/home.js        homepage motion: sorting papers, folders, request, tool badges
 assets/js/clocks.js      current time in Bacolod and New York on the homepage
 assets/js/calculator.js  calculator: original logic plus an accessibility layer
-assets/js/workspace.js   workspace checkboxes
-assets/js/board.js       outreach and inbox filters, template copy buttons
+assets/js/workspace.js   workspace board
+assets/js/pipeline.js    outreach board
+assets/js/calendar.js    calendar, inbox board, template copy buttons
 assets/fonts/            Schibsted Grotesk, self-hosted (OFL.txt)
 assets/img/              portrait cut-out (WebP), sample screenshots, favicon, social image
 assets/tools/            brand icons as local SVG files
@@ -41,7 +44,7 @@ The site is live at https://jayvedor0.github.io/jay-vedor-portfolio/ (GitHub Pag
 ## Keeping things in sync
 
 - **Tracker page and spreadsheet.** The tracker page mirrors the "Client Tracker" and "Follow-Ups" sheets. If the spreadsheet changes, update the matching row's `data-` attributes in `client-billing-tracker.html`, plus the open follow-ups figure. `tracker.js` recalculates amounts and totals from those attributes and logs a console warning if a displayed amount disagrees.
-- **Outreach and calendar pages.** The rows and counts were generated from one data set. If you edit a row on the page, make the same edit in the outreach CSV (if it's the outreach page) and update the counts in the KPIs, filter buttons, and side panel.
+- **Board pages.** The plain tables in the HTML (class `fallback`) are shown when scripts are off. If you edit an outreach row, make the same edit in the CSV, and check the opening counts.
 - **Screenshots.** `assets/img/work-*.webp` are real captures of the sample pages. Retake them if a page changes.
 - **Names.** Hector Vedor Jr. is the legal and resume name. Jay Vedor is the brand name used in the site header and file names.
 
